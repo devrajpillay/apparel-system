@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+.rail-widget {
+  --rail-bg: 36 26 32;
+  --rail-fg: 255 244 241;
+  --rail-muted: 199 177 186;
+  --rail-card: 55 40 48;
+  --color-background: #241a20;
+  --color-foreground: #fff4f1;
+  --color-muted-foreground: #c7b1ba;
+  color: #fff4f1;
+  font-family: Manrope, Arial, sans-serif;
+  line-height: 1.5;
+}
+.rail-widget *,
+.rail-widget *::before,
+.rail-widget *::after {
+  box-sizing: border-box;
+  border-style: solid;
+  border-width: 0;
+}
+.rail-widget button {
+  font: inherit;
+  color: inherit;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+.rail-widget p,
+.rail-widget h2,
+.rail-widget h3,
+.rail-widget ul {
+  margin: 0;
+}
+.rail-widget ul {
+  list-style: none;
+  padding: 0;
+}
+.rail-widget svg,
+.rail-widget img {
+  display: block;
+}
+.rail-widget [data-stage] {
+  margin-top: 18px;
+}
+.rail-widget [data-garment] {
+  -webkit-tap-highlight-color: transparent;
+}
+.rail-widget .rail-page-dot {
+  position: relative;
+  margin: 12px 5px;
+}
+.rail-widget .rail-page-dot::after {
+  content: "";
+  position: absolute;
+  inset: -17px -5px;
+}
+.rail-widget .rail-shop-link {
+  padding: 12px 0 7px;
+  color: #f4c3d7;
+  text-decoration: none;
+  font-size: 11px;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+}
+.rail-widget .rail-shop-link span {
+  margin-left: 15px;
+}
+.rail-widget .rail-detail {
+  z-index: 200;
+}
+.rail-widget .rail-detail button {
+  min-height: 40px;
+  padding: 8px 12px;
+}
+.rail-widget .rail-detail h3 {
+  font-family: Manrope, Arial, sans-serif;
+  font-weight: 400;
+  font-size: 32px;
+}
+.rail-widget button:focus-visible,
+.rail-widget a:focus-visible {
+  outline: 2px solid #f4c3d7;
+  outline-offset: 5px;
+}
+@media (max-width: 767px) {
+  .rail-widget .rail-detail {
+    align-items: flex-start;
+    padding: 20px;
+  }
+  .rail-widget .rail-detail > div.relative {
+    padding-top: 50px;
+    gap: 20px;
+    padding-bottom: 30px;
+  }
+  .rail-widget .rail-detail > button {
+    position: fixed;
+    background: #372830;
+  }
+  .rail-widget .rail-detail .origin-top {
+    max-height: 42vh;
+  }
+}

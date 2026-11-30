@@ -1,0 +1,114 @@
+[
+  {
+    "id": "leather-jacket-0",
+    "title": "Leather Jacket",
+    "image": "JAQUETA%20ACOLCHOADA%20DE%20POLIURETANO.jpg",
+    "price": 60.0,
+    "category": "Outerwear"
+  },
+  {
+    "id": "polo-sweatshirt-1",
+    "title": "Polo sweatshirt",
+    "image": "Loro%20Piana%20-%20Cashmere%20Polo%20Sweater%20-%20Cream%20-%20IT44.jpg",
+    "price": 80.0,
+    "category": "Knitwear"
+  },
+  {
+    "id": "polo-shirt-2",
+    "title": "Polo Shirt",
+    "image": "ZARA%20Knitted%20Polo%20Shirts%20Polos.jpg",
+    "price": 40.0,
+    "category": "Knitwear"
+  },
+  {
+    "id": "bell-bottoms-3",
+    "title": "Bell Bottoms",
+    "image": "HIGH-WAISTED%20ZW%20MARINE%20STRAIGHT%20JEANS.jpg",
+    "price": 55.0,
+    "category": "Bottoms"
+  },
+  {
+    "id": "linen-pants-4",
+    "title": "Linen pants",
+    "image": "Loro%20Piana%20-%20Yurik%20Checked%20Herringbone%20Cashmere%20Straight-leg%20Pants%20-%20Brown%20-%20IT42.jpeg",
+    "price": 60.0,
+    "category": "Bottoms"
+  },
+  {
+    "id": "full-sleeves-5",
+    "title": "Full-sleeves",
+    "image": "Loro%20Piana%20-%20Kara%20Striped%20Silk%20Shirt%20-%20Off-white%20-%20IT48.jpeg",
+    "price": 80.0,
+    "category": "Shirts"
+  },
+  {
+    "id": "track-pants-6",
+    "title": "Track pants",
+    "image": "Loro%20Piana%20-%20Keelan%20Two-tone%20Padded%20Twill%20Track%20Pants%20-%20Off-white%20-%20IT44.jpeg",
+    "price": 40.0,
+    "category": "Bottoms"
+  },
+  {
+    "id": "hoodie-7",
+    "title": "Hoodie",
+    "image": "Loro%20Piana%20-%20Open-knit%20Cotton%20Hoodie%20-%20White%20-%20IT46.jpeg",
+    "price": 55.0,
+    "category": "Knitwear"
+  },
+  {
+    "id": "pants-8",
+    "title": "Pants",
+    "image": "LORO%20PIANA%20Nyack%20pleated%20linen%20and%20wool-blend%20wide-leg%20pants.jpeg",
+    "price": 60.0,
+    "category": "Bottoms"
+  },
+  {
+    "id": "high-tops-9",
+    "title": "High tops",
+    "image": "LORO%20PIANA%20Gravel%20Shearling-Lined%20%20Suede%20Hiking%20Boots%20for%20Men.jpeg",
+    "price": 80.0,
+    "category": "Accessories"
+  },
+  {
+    "id": "loafers-10",
+    "title": "Loafers",
+    "image": "Mytheresa%20-%20The%20Finest%20Edit%20in%20Luxury.jpeg",
+    "price": 40.0,
+    "category": "Accessories"
+  },
+  {
+    "id": "sweatshirt-11",
+    "title": "Sweatshirt",
+    "image": "LORO%20PIANA%20Ribbed%20Cashmere%20Rollneck%20Sweater%20for%20Men.jpeg",
+    "price": 55.0,
+    "category": "Knitwear"
+  },
+  {
+    "id": "newcastle-cardigan-12",
+    "title": "Newcastle Cardigan",
+    "image": "LORO%20PIANA%20Newcastle%20asymmetric%20suede-trimmed%20wool%20and%20cashmere-blend%20cardigan.jpeg",
+    "price": 120.0,
+    "category": "Knitwear"
+  },
+  {
+    "id": "opal-trench-13",
+    "title": "Opal Trench",
+    "image": "Women%27s%20Jackets%20_%20ZARA%20United%20Kingdom.jpg",
+    "price": 150.0,
+    "category": "Outerwear"
+  },
+  {
+    "id": "padovesi-watch-14",
+    "title": "Padovesi Watch",
+    "image": "PADOVESI%E2%84%A2%20_%20Old%20Money%20Luxury%20Watch%20-%20Silver%20%26%20Black.jpeg",
+    "price": 220.0,
+    "category": "Accessories"
+  },
+  {
+    "id": "leather-trouser-15",
+    "title": "Leather Trouser",
+    "image": "LORO%20PIANA%20Leather%20straight-leg%20pants.jpeg",
+    "price": 185.0,
+    "category": "Bottoms"
+  }
+]
