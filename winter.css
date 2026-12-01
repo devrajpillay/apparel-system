@@ -19,6 +19,7 @@
   white-space: nowrap;
 }
 .winter-landscape,
+.winter-terrain,
 .winter-weather,
 .winter-hero::before,
 .winter-hero::after {
@@ -26,8 +27,18 @@
   inset: 0;
   pointer-events: none;
 }
-.winter-landscape {
+.winter-landscape,
+.winter-terrain {
   z-index: -2;
+}
+.winter-terrain {
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 420ms ease-out;
+}
+.winter-terrain.is-rendered {
+  opacity: 1;
 }
 .winter-landscape img {
   width: 100%;
@@ -107,6 +118,9 @@
   }
 }
 @media (prefers-reduced-motion: reduce) {
+  .winter-terrain {
+    display: none;
+  }
   .winter-sweater-trigger {
     display: none;
   }

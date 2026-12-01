@@ -1,7 +1,7 @@
 import { makeClouds } from "./winter-clouds";
+import type { makeWinterTerrain } from "./winter-terrain";
 
 const TAU = Math.PI * 2;
-const dotColors = ["#eef1ff", "#f7f8ff", "#fffafc"];
 
 type Flake = {
   x: number;
@@ -10,7 +10,22 @@ type Flake = {
   vy: number;
   depth: number;
   phase: number;
+  size: number;
 };
+
+function makeFlakeTexture() {
+  const canvas = document.createElement("canvas");
+  canvas.width = canvas.height = 28;
+  const ctx = canvas.getContext("2d")!;
+  const light = ctx.createRadialGradient(14, 14, 0, 14, 14, 14);
+  light.addColorStop(0, "#fffefa");
+  light.addColorStop(0.34, "#f8fbffef");
+  light.addColorStop(0.68, "#e7efff70");
+  light.addColorStop(1, "#e7efff00");
+  ctx.fillStyle = light;
+  ctx.fillRect(0, 0, 28, 28);
+  return canvas;
+}
 
 export function activateWinterWeather(hero: HTMLElement) {
   const canvas = hero.querySelector<HTMLCanvasElement>(".winter-weather");
@@ -19,14 +34,20 @@ export function activateWinterWeather(hero: HTMLElement) {
   const weather = canvas;
   const context = ctx;
   const clouds = makeClouds();
+  const flakeTexture = makeFlakeTexture();
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
   const sweater = hero.querySelector<HTMLElement>(".winter-sweater");
+  const terrainCanvas = hero.querySelector<HTMLCanvasElement>(".winter-terrain");
+  const landscape = hero.querySelector<HTMLImageElement>(".winter-landscape img");
   const pointer = { x: 0, y: 0, vx: 0, vy: 0, live: false, overSweater: false };
+  let terrain: ReturnType<typeof makeWinterTerrain>;
+  let terrainRequested = false;
   let sweaterReach = 0;
   let width = 0;
   let height = 0;
   let clock = 0;
-  let last = 0;
+  let lastFrame = 0;
+  let lastWeather = 0;
   let frame = 0;
   let visible = false;
   let flakes: Flake[] = [];
@@ -40,16 +61,20 @@ export function activateWinterWeather(hero: HTMLElement) {
     width = w;
     height = h;
     sweaterReach = (sweater?.clientWidth ?? 0) * 0.69;
-    const count = Math.round(Math.min(340, Math.max(100, (w * h) / 3900)));
-    flakes = Array.from({ length: count }, () => ({
-      x: Math.random() * w,
-      y: Math.random() * h,
-      vx: 0,
-      vy: 0,
-      depth: Math.random(),
-      phase: Math.random() * TAU,
-    }));
-    draw(0);
+    const count = Math.round(Math.min(720, Math.max(210, (w * h) / 1880)));
+    flakes = Array.from({ length: count }, () => {
+      const depth = Math.random();
+      return {
+        x: Math.random() * w,
+        y: Math.random() * h,
+        vx: 0,
+        vy: 0,
+        depth,
+        phase: Math.random() * TAU,
+        size: 1.55 + 5.6 * depth ** 3,
+      };
+    });
+    drawWeather(0, 0, 0);
   }
 
   function scatter(x: number, y: number) {
@@ -66,19 +91,10 @@ export function activateWinterWeather(hero: HTMLElement) {
     clouds.nudge(x < width / 2 ? 1 : -1);
   }
 
-  function draw(dt: number) {
+  function drawWeather(dt: number, x: number, y: number) {
     if (!width || !height) return;
-    clock += dt;
     context.clearRect(0, 0, width, height);
-    clouds.draw(
-      context,
-      width,
-      height,
-      clock,
-      dt,
-      pointer.live ? (2 * pointer.x) / width - 1 : 0,
-      pointer.live ? (2 * pointer.y) / height - 1 : 0,
-    );
+    clouds.draw(context, width, height, clock, dt, x, y);
     const localReach = Math.min(145, width * 0.37);
     const reach = pointer.overSweater
       ? Math.max(localReach, sweaterReach)
@@ -86,8 +102,9 @@ export function activateWinterWeather(hero: HTMLElement) {
     const reachSquared = reach * reach;
     const damping = Math.exp(-2.7 * dt);
     const finish = height * 0.89;
+    const wind = 18 + 8 * Math.sin(clock * 0.46) + 4 * Math.sin(clock * 0.93);
     for (const flake of flakes) {
-      const { depth, phase } = flake;
+      const { depth, phase, size } = flake;
       const dx = flake.x - pointer.x;
       const dy = flake.y - pointer.y;
       const distanceSquared = dx * dx + dy * dy;
@@ -107,8 +124,9 @@ export function activateWinterWeather(hero: HTMLElement) {
       }
       flake.vx *= damping;
       flake.vy *= damping;
-      flake.x += (flake.vx + 7 + Math.sin(clock * 0.94 + phase) * 10) * dt;
-      flake.y += (flake.vy + 8 + depth * 24) * dt;
+      const flutter = Math.sin(clock * (0.9 + depth * 0.7) + phase);
+      flake.x += (flake.vx + wind * (0.48 + depth) + flutter * 11) * dt;
+      flake.y += (flake.vy + 12 + depth * depth * 55 + flutter * 3) * dt;
       if (flake.y > height + 5) {
         flake.y = -5;
         flake.x = Math.random() * width;
@@ -119,32 +137,64 @@ export function activateWinterWeather(hero: HTMLElement) {
         flake.y > finish
           ? Math.max(0, (height - flake.y) / (height - finish))
           : 1;
-      context.globalAlpha = (0.46 + depth * 0.47) * bottomFade;
-      context.fillStyle = dotColors[depth < 0.38 ? 0 : depth < 0.72 ? 1 : 2];
-      context.beginPath();
-      context.arc(flake.x, flake.y, 0.53 + depth * depth * 1.02, 0, TAU);
-      context.fill();
+      context.globalAlpha = (0.44 + depth * 0.48) * bottomFade;
+      context.drawImage(
+        flakeTexture,
+        flake.x - size / 2,
+        flake.y - size / 2,
+        size,
+        size,
+      );
     }
+    context.globalAlpha = 1;
     pointer.vx *= damping;
     pointer.vy *= damping;
   }
 
   function run(now: number) {
-    const elapsed = last ? now - last : 33;
-    if (elapsed >= 31) {
-      draw(Math.min(elapsed / 1000, 0.055));
-      last = now;
-    }
     frame = requestAnimationFrame(run);
+    const elapsed = lastFrame ? now - lastFrame : 17;
+    if (elapsed < 15) return;
+    const dt = Math.min(elapsed / 1000, 0.055);
+    clock += dt;
+    lastFrame = now;
+    const x = pointer.live && width ? (2 * pointer.x) / width - 1 : 0;
+    const y = pointer.live && height ? (2 * pointer.y) / height - 1 : 0;
+    const weatherElapsed = lastWeather ? now - lastWeather : 33;
+    if (weatherElapsed >= 31) {
+      drawWeather(Math.min(weatherElapsed / 1000, 0.055), x, y);
+      lastWeather = now;
+    }
+    terrain?.draw(width, height, clock, dt, x, y);
+  }
+
+  function prepareTerrain() {
+    if (terrainRequested || !terrainCanvas || !landscape) return;
+    terrainRequested = true;
+    void import("./winter-terrain")
+      .then(({ makeWinterTerrain }) => {
+        if (!frame) {
+          terrainRequested = false;
+          return;
+        }
+        terrain = makeWinterTerrain(terrainCanvas, landscape);
+      })
+      .catch(() => {
+        // The responsive photograph stays visible if the renderer cannot load.
+      });
   }
 
   function syncPlayback() {
     const playing = visible && !document.hidden && !reduced.matches;
-    if (playing && !frame) frame = requestAnimationFrame(run);
+    if (playing && !frame) {
+      frame = requestAnimationFrame(run);
+      prepareTerrain();
+    }
     if (!playing && frame) {
       cancelAnimationFrame(frame);
       frame = 0;
-      last = 0;
+      lastFrame = 0;
+      lastWeather = 0;
       pointer.live = false;
     }
   }
