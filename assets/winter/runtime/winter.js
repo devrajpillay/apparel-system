@@ -3951,7 +3951,7 @@ function Ca(e) {
     K >= 31 && (O(Math.min(K / 1e3, 0.055), B, J), w = F), f == null || f.draw(v, d, M, H, B, J);
   }
   function q() {
-    g || !l || !u || (g = !0, import("./winter-terrain-BAlmePqA.js").then(({ makeWinterTerrain: F }) => {
+    g || !l || !u || (g = !0, import("./winter-terrain-D57OGf7V.js").then(({ makeWinterTerrain: F }) => {
       if (!x) {
         g = !1;
         return;

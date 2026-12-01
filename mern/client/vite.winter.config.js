@@ -7,9 +7,12 @@ export default defineConfig({
     emptyOutDir: true,
     minify: "esbuild",
     lib: {
-      entry: "src/winter/winter-entry.ts",
+      entry: {
+        winter: "src/winter/winter-entry.ts",
+        "season-footer": "src/footer/footer-entry.ts",
+      },
       formats: ["es"],
-      fileName: () => "winter.js",
+      fileName: (_format, name) => name + ".js",
     },
   },
 });
