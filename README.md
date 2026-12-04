@@ -32,7 +32,7 @@ npm run build:winter
 
 The component uses React, TypeScript, and scoped Tailwind utilities. No shadcn components are required by the supplied rail. Tailwind's global preflight is disabled to avoid resetting the existing storefront. The rail mounts near the viewport, has no autoplay, and respects reduced-motion preferences.
 
-The winter scene is in `mern/client/src/winter/` and `winter.css`. `npm run build:winter` writes the browser bundles to `assets/winter/runtime/`. A Three.js depth mesh gives the alpine photograph camera parallax behind the drifting clouds and layered snow. Motion drives the sweater’s hover and tap gestures, and a small WebGL mesh deforms the supplied sweater photograph. The alpine photograph also works as a still backdrop with reduced motion or without WebGL 2.
+The winter scene is in `mern/client/src/winter/` and `winter.css`. `npm run build:winter` writes the browser bundles to `assets/winter/runtime/`. A Three.js depth mesh follows the Teton skyline, forest and riverbank for a subtle shift in perspective beneath fine drifting snow. Motion drives the sweater’s hover and tap gestures, and a small WebGL mesh deforms the supplied sweater photograph. The alpine photograph also works as a still backdrop with reduced motion or without WebGL 2.
 
 ## Storefront files
 

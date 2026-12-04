@@ -2,14 +2,14 @@
 @tailwind components;
 @tailwind utilities;
 .rail-widget {
-  --rail-bg: 36 26 32;
-  --rail-fg: 255 244 241;
-  --rail-muted: 199 177 186;
-  --rail-card: 55 40 48;
-  --color-background: #241a20;
-  --color-foreground: #fff4f1;
-  --color-muted-foreground: #c7b1ba;
-  color: #fff4f1;
+  --rail-bg: 34 38 34;
+  --rail-fg: 247 246 239;
+  --rail-muted: 193 198 188;
+  --rail-card: 49 55 48;
+  --color-background: #222622;
+  --color-foreground: #f7f6ef;
+  --color-muted-foreground: #c1c6bc;
+  color: #f7f6ef;
   font-family: Manrope, Arial, sans-serif;
   line-height: 1.5;
 }
@@ -58,7 +58,7 @@
 }
 .rail-widget .rail-shop-link {
   padding: 12px 0 7px;
-  color: #f4c3d7;
+  color: #e0e4d8;
   text-decoration: none;
   font-size: 11px;
   letter-spacing: 1.4px;
@@ -81,7 +81,7 @@
 }
 .rail-widget button:focus-visible,
 .rail-widget a:focus-visible {
-  outline: 2px solid #f4c3d7;
+  outline: 2px solid #e0e4d8;
   outline-offset: 5px;
 }
 @media (max-width: 767px) {
@@ -96,7 +96,7 @@
   }
   .rail-widget .rail-detail > button {
     position: fixed;
-    background: #372830;
+    background: #313730;
   }
   .rail-widget .rail-detail .origin-top {
     max-height: 42vh;

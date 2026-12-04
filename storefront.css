@@ -1,4 +1,11 @@
 @font-face {
+  font-family: Baskervville;
+  src: url("assets/winter/baskervville-latin.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
   font-family: Manrope;
   src: url("assets/winter/manrope-latin.woff2") format("woff2");
   font-style: normal;
@@ -6,15 +13,14 @@
   font-display: swap;
 }
 :root {
-  --paper: #fdf7ef;
-  --warm: #f2e5d7;
-  --blush: #f9d8e4;
-  --pink: #f6bad2;
-  --rose: #8a405e;
-  --ink: #30242a;
-  --muted: #705661;
-  --rail-surface: #241a20;
-  --display: Manrope, Arial, sans-serif;
+  --paper: #f7f6f2;
+  --warm: #eeede9;
+  --line: #d2d2ca;
+  --accent: #444f41;
+  --ink: #232620;
+  --muted: #575c53;
+  --rail-surface: #222622;
+  --display: Baskervville, Georgia, serif;
   --gutter: clamp(20px, 5vw, 76px);
   --content: 1260px;
 }
@@ -27,8 +33,7 @@ html {
 }
 body {
   margin: 0;
-  background: var(--paper) linear-gradient(180deg, #fceaf0, #fdf7ef 760px)
-    no-repeat;
+  background: var(--paper);
   color: var(--ink);
   font-family: Manrope, Arial, sans-serif;
   font-size: 14px;
@@ -72,7 +77,7 @@ em {
 }
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--rose);
+  outline: 2px solid var(--accent);
   outline-offset: 5px;
 }
 [hidden] {
@@ -92,26 +97,22 @@ button:focus-visible {
 }
 .site-header {
   position: sticky;
-  top: 12px;
+  top: 0;
   z-index: 50;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 30px;
-  min-height: 76px;
-  width: min(var(--content), calc(100% - var(--gutter) * 2));
-  margin: 20px auto 0;
-  padding: 12px 28px;
-  border-radius: 24px;
-  background: #fffaf4ee;
-  backdrop-filter: blur(16px);
-  box-shadow: 0 8px 26px #6b3d4e12;
+  min-height: 68px;
+  padding: 9px var(--gutter);
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
 }
 .wordmark {
   display: inline-flex;
   align-items: center;
   flex-shrink: 0;
-  width: clamp(126px, 14vw, 174px);
+  width: clamp(108px, 9vw, 144px);
   padding-bottom: 6px;
 }
 .wordmark img {
@@ -130,16 +131,7 @@ button:focus-visible {
   padding: 10px 0;
 }
 #main-nav > a:hover {
-  color: var(--rose);
-}
-.nav-dot {
-  display: inline-block;
-  width: 4px;
-  height: 4px;
-  background: var(--rose);
-  border-radius: 50%;
-  vertical-align: top;
-  margin-left: 3px;
+  color: var(--accent);
 }
 .nav-actions {
   display: flex;
@@ -160,7 +152,7 @@ button:focus-visible {
 .bag-link > [data-bag-count] {
   min-width: 19px;
   height: 19px;
-  background: #f7e2ea;
+  background: #e6e7df;
   border-radius: 50%;
   font-size: 9px;
   display: grid;
@@ -190,7 +182,7 @@ button:focus-visible {
   transform: translateY(-3px) rotate(-45deg);
 }
 .eyebrow {
-  color: var(--rose);
+  color: var(--accent);
   text-transform: uppercase;
 }
 .eyebrow {
@@ -207,7 +199,7 @@ button:focus-visible {
   min-height: 50px;
   padding: 14px 23px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 2px;
   font-size: 12px;
   font-weight: 700;
   transition:
@@ -221,34 +213,28 @@ button:focus-visible {
   flex-shrink: 0;
 }
 .button-dark {
-  background: var(--pink);
-  color: var(--ink);
+  background: var(--ink);
+  color: white;
 }
 .button-dark:hover:not(:disabled) {
-  background: #efa6c3;
+  background: #454d43;
 }
 .button-outline {
-  background: #fffbf4ac;
+  background: transparent;
+  border: 1px solid var(--line);
 }
 .button-outline:hover {
-  background: #f9e1e9;
+  background: var(--warm);
 }
 .rail-section {
   width: min(var(--content), calc(100% - var(--gutter) * 2));
   margin: 0 auto;
   background: var(--rail-surface);
-  color: #fff4f1;
-  border-radius: 24px;
+  color: #f7f6ef;
   overflow: hidden;
 }
 .rail-heading {
-  text-align: center;
-  padding: 40px 24px 6px;
-}
-.rail-heading .eyebrow {
-  color: #e1b9c9;
-  font-size: 9px;
-  letter-spacing: 3px;
+  padding: 35px clamp(23px, 4vw, 62px) 6px;
 }
 .rail-heading h2 {
   font-family: var(--display);
@@ -257,9 +243,6 @@ button:focus-visible {
   letter-spacing: -1.5px;
   font-weight: 400;
   margin: 8px 0 0;
-}
-.rail-heading h2 em {
-  color: #f4c3d7;
 }
 .rail-placeholder {
   height: 450px;
@@ -275,6 +258,8 @@ button:focus-visible {
   padding: 30px;
 }
 .section-space {
+  max-width: calc(var(--content) + var(--gutter) * 2);
+  margin-inline: auto;
   padding: 90px var(--gutter);
 }
 .section-heading {
@@ -293,9 +278,6 @@ button:focus-visible {
   letter-spacing: -1.8px;
   margin-top: 13px;
 }
-.section-heading h2 em {
-  color: var(--rose);
-}
 .section-heading > p {
   font-size: 11px;
   line-height: 1.9;
@@ -311,12 +293,12 @@ button:focus-visible {
 .filters {
   display: flex;
   flex-wrap: wrap;
-  gap: 4px;
+  gap: 8px;
 }
 .filters > button {
   padding: 10px 14px;
   border: 0;
-  border-radius: 999px;
+  border-radius: 2px;
   background: transparent;
   font-size: 12px;
   color: var(--muted);
@@ -327,7 +309,8 @@ button:focus-visible {
 }
 .filters > .is-active {
   color: var(--ink);
-  background: #f7e2ea;
+  box-shadow: inset 0 -1px var(--ink);
+  background: transparent;
 }
 #product-count {
   font-size: 10px;
@@ -345,7 +328,6 @@ button:focus-visible {
 .product-image {
   position: relative;
   aspect-ratio: 4/5;
-  border-radius: 16px;
   background: var(--warm);
   overflow: hidden;
 }
@@ -353,20 +335,11 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: contain;
-  mix-blend-mode: multiply;
+
   transition: transform 0.5s;
 }
 .product-card:hover .product-image > img {
   transform: scale(1.045);
-}
-.product-badge {
-  position: absolute;
-  top: 13px;
-  left: 13px;
-  letter-spacing: 1.2px;
-  font-size: 7px;
-  background: #fff8f3dd;
-  padding: 5px 7px;
 }
 .add-button {
   position: absolute;
@@ -376,12 +349,12 @@ button:focus-visible {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  background: #fff4f4f0;
+  background: #faf9f3f2;
   border: 0;
   min-height: 44px;
   padding: 8px 14px;
-  border-radius: 999px;
-  backdrop-filter: blur(12px);
+  border-radius: 2px;
+  border-top: 1px solid var(--line);
   font-size: 10px;
   letter-spacing: 0.3px;
   transition:
@@ -411,9 +384,9 @@ button:focus-visible {
 }
 .product-info h3 {
   font-weight: 400;
-  font-size: 12px;
-  line-height: 1.5;
-  margin-top: 3px;
+  font-size: 15px;
+  line-height: 1.4;
+  margin-top: 4px;
 }
 .product-price {
   font-size: 11px;
@@ -436,10 +409,6 @@ button:focus-visible {
   gap: 12px 24px;
   margin-bottom: 22px;
 }
-.journal-heading .eyebrow {
-  color: var(--rose);
-  text-transform: uppercase;
-}
 .journal-heading h2 {
   font-family: var(--display);
   font-weight: 400;
@@ -448,28 +417,26 @@ button:focus-visible {
   letter-spacing: -0.035em;
   margin-top: 7px;
 }
-.journal-heading h2 em {
-  color: var(--rose);
-}
 .editorial-images {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: clamp(10px, 1.8vw, 21px);
+  grid-template-columns: 1.23fr 1fr 1fr;
+  align-items: start;
+  gap: clamp(14px, 2.2vw, 36px);
 }
+.editorial-images figure { margin: 0; }
 .editorial-images img {
   width: 100%;
   height: auto;
-  aspect-ratio: 3 / 4;
+  object-position: 50% 18%;
+  aspect-ratio: 4 / 5;
   object-fit: cover;
-  object-position: center 24%;
   background: var(--warm);
-  border-radius: clamp(7px, 1.5vw, 20px);
 }
-.editorial-images img:nth-child(3) {
-  object-position: center top;
-}
-.editorial-images img:last-child {
-  object-position: center 12%;
+.editorial-images figure:first-child img { aspect-ratio: 1 / 1.02; }
+.editorial-images figcaption {
+  margin-top: 9px;
+  color: var(--muted);
+  font-size: 13px;
 }
 .text-link {
   display: inline-flex;
@@ -478,24 +445,6 @@ button:focus-visible {
   min-height: 44px;
   padding-bottom: 5px;
   font-size: 12px;
-}
-.closing-note {
-  text-align: center;
-  padding: 92px 24px 84px;
-}
-.closing-note > p:not(.eyebrow) {
-  font-family: var(--display);
-  font-size: clamp(32px, 3vw, 48px);
-  font-weight: 400;
-  line-height: 1.25;
-  letter-spacing: -1px;
-  margin: 22px 0;
-}
-.closing-note em {
-  color: var(--rose);
-}
-.closing-note .text-link {
-  margin-top: 10px;
 }
 /* The footer takes over the viewport as the page scrolls into the cloud field. */
 .site-footer {
@@ -601,7 +550,7 @@ button:focus-visible {
   max-width: calc(100% - 32px);
   padding: 17px 24px;
   border-radius: 16px;
-  background: #432a38;
+  background: var(--ink);
   color: #fff4f0;
   box-shadow: 0 8px 35px #0002;
   font-size: 12px;
@@ -648,7 +597,7 @@ button:focus-visible {
   height: 130px;
   object-fit: contain;
   background: var(--warm);
-  mix-blend-mode: multiply;
+
 }
 .bag-row h2 {
   font-size: 15px;
@@ -669,8 +618,8 @@ button:focus-visible {
 .quantity-control {
   display: inline-flex;
   align-items: center;
-  border-radius: 999px;
-  background: #f7e2ea;
+  border-radius: 2px;
+  background: #e6e7df;
   margin-top: 15px;
 }
 .quantity-control button {
@@ -702,8 +651,8 @@ button:focus-visible {
   padding-top: 4px;
 }
 .order-summary {
-  background: #f9e5e9;
-  border-radius: 20px;
+  background: var(--warm);
+  border-top: 1px solid var(--line);
   padding: 30px;
   align-self: start;
 }
@@ -776,10 +725,8 @@ button:focus-visible {
     scroll-padding-top: 84px;
   }
   .site-header {
-    min-height: 66px;
-    padding: 9px 14px;
-    margin-top: 12px;
-    border-radius: 18px;
+    min-height: 56px;
+    padding: 5px var(--gutter);
     gap: 10px;
   }
   .menu-toggle {
@@ -798,10 +745,8 @@ button:focus-visible {
     left: 0;
     right: 0;
     padding: 12px 18px;
-    margin-top: 6px;
-    background: #fff8f6;
-    border-radius: 16px;
-    box-shadow: 0 12px 20px #6b3d4e18;
+    background: var(--paper);
+    border-bottom: 1px solid var(--line);
   }
   #main-nav.is-open {
     display: flex;
@@ -813,17 +758,16 @@ button:focus-visible {
     padding: 12px 0;
     font-size: 13px;
   }
-  .editorial-images {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
+  .editorial-images { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .editorial-images figure:first-child { grid-column: 1 / -1; }
+  .editorial-images figure:first-child img { aspect-ratio: 4 / 3; object-position: 50% 44%; }
   .journal-heading {
     flex-wrap: wrap;
     gap: 4px 24px;
     margin-bottom: 14px;
   }
   .rail-section {
-    width: calc(100% - var(--gutter));
-    border-radius: 16px;
+    width: calc(100% - var(--gutter) * 2);
   }
   .rail-heading {
     padding: 28px 16px 4px;
@@ -880,11 +824,6 @@ button:focus-visible {
     padding: 5px 9px;
     font-size: 9px;
   }
-  .product-badge {
-    top: 8px;
-    left: 8px;
-    font-size: 6px;
-  }
   .product-info {
     align-items: flex-start;
     gap: 5px;
@@ -904,15 +843,11 @@ button:focus-visible {
   .collection-more {
     margin-top: 30px;
   }
-  .closing-note {
-    padding: 62px 24px;
-  }
   .footer-mast { gap: 8px; }
   .weather-controls { gap: 12px; }
   .weather-picker { max-width: 100%; gap: 0; }
   .weather-controls button { min-height: 44px; padding-inline: clamp(7px, 2.5vw, 12px); }
   .footer-links { display: grid; grid-template-columns: repeat(2, 1fr); }
-  .footer-bottom > span:nth-child(2) { display: none; }
   .bag-page {
     padding-top: 25px;
   }

@@ -182,11 +182,11 @@
         );
         link.href = "brand.html#products";
         empty.append(
-          element("h2", "", "Room for something good."),
+          element("h2", "", "Your bag is empty"),
           element(
             "p",
             "",
-            "Your bag is empty. Find a piece that feels like you.",
+            "Items you add to your bag will appear here.",
           ),
           link,
         );

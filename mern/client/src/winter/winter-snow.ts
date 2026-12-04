@@ -1,4 +1,3 @@
-import { makeClouds } from "./winter-clouds";
 import type { makeWinterTerrain } from "./winter-terrain";
 
 const TAU = Math.PI * 2;
@@ -33,16 +32,13 @@ export function activateWinterWeather(hero: HTMLElement) {
   if (!canvas || !ctx) return;
   const weather = canvas;
   const context = ctx;
-  const clouds = makeClouds();
   const flakeTexture = makeFlakeTexture();
   const reduced = matchMedia("(prefers-reduced-motion: reduce)");
-  const sweater = hero.querySelector<HTMLElement>(".winter-sweater");
   const terrainCanvas = hero.querySelector<HTMLCanvasElement>(".winter-terrain");
   const landscape = hero.querySelector<HTMLImageElement>(".winter-landscape img");
-  const pointer = { x: 0, y: 0, vx: 0, vy: 0, live: false, overSweater: false };
+  const pointer = { x: 0, y: 0, vx: 0, vy: 0, live: false };
   let terrain: ReturnType<typeof makeWinterTerrain>;
   let terrainRequested = false;
-  let sweaterReach = 0;
   let width = 0;
   let height = 0;
   let clock = 0;
@@ -60,7 +56,6 @@ export function activateWinterWeather(hero: HTMLElement) {
     context.setTransform(dpr, 0, 0, dpr, 0, 0);
     width = w;
     height = h;
-    sweaterReach = (sweater?.clientWidth ?? 0) * 0.69;
     const count = Math.round(Math.min(720, Math.max(210, (w * h) / 1880)));
     flakes = Array.from({ length: count }, () => {
       const depth = Math.random();
@@ -71,10 +66,10 @@ export function activateWinterWeather(hero: HTMLElement) {
         vy: 0,
         depth,
         phase: Math.random() * TAU,
-        size: 1.55 + 5.6 * depth ** 3,
+        size: 1.2 + 2.6 * depth ** 3,
       };
     });
-    drawWeather(0, 0, 0);
+    drawWeather(0);
   }
 
   function scatter(x: number, y: number) {
@@ -88,17 +83,12 @@ export function activateWinterWeather(hero: HTMLElement) {
       flake.vx += (dx / distance) * impulse;
       flake.vy += (dy / distance) * impulse;
     }
-    clouds.nudge(x < width / 2 ? 1 : -1);
   }
 
-  function drawWeather(dt: number, x: number, y: number) {
+  function drawWeather(dt: number) {
     if (!width || !height) return;
     context.clearRect(0, 0, width, height);
-    clouds.draw(context, width, height, clock, dt, x, y);
-    const localReach = Math.min(145, width * 0.37);
-    const reach = pointer.overSweater
-      ? Math.max(localReach, sweaterReach)
-      : localReach;
+    const reach = Math.min(145, width * 0.37);
     const reachSquared = reach * reach;
     const damping = Math.exp(-2.7 * dt);
     const finish = height * 0.89;
@@ -137,7 +127,7 @@ export function activateWinterWeather(hero: HTMLElement) {
         flake.y > finish
           ? Math.max(0, (height - flake.y) / (height - finish))
           : 1;
-      context.globalAlpha = (0.44 + depth * 0.48) * bottomFade;
+      context.globalAlpha = (0.18 + depth * 0.34) * bottomFade;
       context.drawImage(
         flakeTexture,
         flake.x - size / 2,
@@ -162,7 +152,7 @@ export function activateWinterWeather(hero: HTMLElement) {
     const y = pointer.live && height ? (2 * pointer.y) / height - 1 : 0;
     const weatherElapsed = lastWeather ? now - lastWeather : 33;
     if (weatherElapsed >= 31) {
-      drawWeather(Math.min(weatherElapsed / 1000, 0.055), x, y);
+      drawWeather(Math.min(weatherElapsed / 1000, 0.055));
       lastWeather = now;
     }
     terrain?.draw(width, height, clock, dt, x, y);
@@ -210,7 +200,6 @@ export function activateWinterWeather(hero: HTMLElement) {
     }
     pointer.x = x;
     pointer.y = y;
-    pointer.overSweater = Boolean(sweater?.contains(event.target as Node));
     pointer.live = true;
   }
 

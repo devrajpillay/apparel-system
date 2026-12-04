@@ -14,21 +14,18 @@ type Ridge = ReadonlyArray<readonly [x: number, y: number]>;
 
 // Trace the crest lines in the full-width photograph, with (0, 0) at its top left.
 const skyline: Ridge = [
-  [0, 0.75], [0.12, 0.69], [0.2, 0.57], [0.27, 0.55], [0.33, 0.61],
-  [0.41, 0.58], [0.46, 0.64], [0.55, 0.54], [0.61, 0.57], [0.646, 0.5],
-  [0.678, 0.47], [0.742, 0.385], [0.776, 0.416], [0.829, 0.487],
-  [0.863, 0.513], [0.89, 0.472], [0.922, 0.526], [0.96, 0.54], [1, 0.512],
+  [0, .393], [.048, .35], [.10, .372], [.141, .327], [.19, .39],
+  [.27, .335], [.329, .306], [.355, .283], [.41, .335], [.477, .266],
+  [.52, .288], [.548, .267], [.58, .218], [.612, .25], [.649, .233],
+  [.711, .322], [.775, .302], [.838, .366], [.90, .35], [.957, .28], [1, .253],
 ];
-const middleRidge: Ridge = [
-  [0, 0.9], [0.18, 0.94], [0.27, 0.83], [0.34, 0.81], [0.396, 0.69],
-  [0.437, 0.64], [0.478, 0.735], [0.522, 0.65], [0.549, 0.678],
-  [0.585, 0.605], [0.615, 0.628], [0.693, 0.773], [0.746, 0.683],
-  [0.808, 0.741], [0.862, 0.654], [0.913, 0.686], [0.966, 0.59], [1, 0.65],
+const forest: Ridge = [
+  [0, .466], [.12, .48], [.22, .485], [.35, .471], [.52, .472],
+  [.65, .439], [.79, .459], [.90, .398], [1, .411],
 ];
-const snowfield: Ridge = [
-  [0, 1.04], [0.21, 1.01], [0.37, 0.96], [0.52, 0.89], [0.618, 0.852],
-  [0.69, 0.748], [0.727, 0.765], [0.773, 0.781], [0.826, 0.729],
-  [0.852, 0.686], [0.883, 0.653], [0.929, 0.751], [1, 0.647],
+const riverbank: Ridge = [
+  [0, .534], [.16, .57], [.25, .69], [.38, .83], [.48, .859],
+  [.61, .877], [.74, .89], [.87, .894], [1, .96],
 ];
 
 function ridgeHeight(ridge: Ridge, x: number) {
@@ -44,8 +41,8 @@ function ridgeHeight(ridge: Ridge, x: number) {
 
 function depthAt(x: number, y: number) {
   const far = ridgeHeight(skyline, x);
-  const middle = ridgeHeight(middleRidge, x);
-  const near = ridgeHeight(snowfield, x);
+  const middle = ridgeHeight(forest, x);
+  const near = ridgeHeight(riverbank, x);
   return (
     13 -
     3.7 * MathUtils.smoothstep(y, far - 0.025, far + 0.086) -
@@ -107,19 +104,16 @@ export function makeWinterTerrain(
     width = w;
     height = h;
     const ratio = image.naturalWidth / image.naturalHeight;
-    const mobileCrop = ratio < 2;
     const viewportRatio = w / h;
     const coverWidth = Math.max(1, ratio / viewportRatio);
     const coverHeight = Math.max(1, viewportRatio / ratio);
-    const left = (1 - coverWidth) * (mobileCrop ? 0.61 : 0.62);
-    const overscan = 1.13 + 0.11 * MathUtils.smoothstep(viewportRatio, 1.85, 2.4);
+    const left = (1 - coverWidth) * 0.5;
+    const overscan = 1.04;
 
     for (let i = 0; i < coordinates.count; i++) {
       const u = coordinates.getX(i);
       const v = coordinates.getY(i);
-      // The mobile WebP crops the same scene horizontally, so both use one relief.
-      const photoX = mobileCrop ? 0.3044 + u * (ratio / 2.4) : u;
-      const depth = depthAt(photoX, 1 - v);
+      const depth = depthAt(u, 1 - v);
       const scale = 2 * halfHeight * depth * overscan;
       // Project each point back onto the photograph in the neutral camera pose.
       positions.setXYZ(
@@ -154,9 +148,9 @@ export function makeWinterTerrain(
       aimX += (MathUtils.clamp(x, -1, 1) - aimX) * ease;
       aimY += (MathUtils.clamp(y, -1, 1) - aimY) * ease;
 
-      const slide = 0.36 * Math.sin(time * 0.42) + 0.26 * aimX;
-      const lift = 0.13 * Math.sin(time * 0.31) - 0.11 * aimY;
-      const dolly = -0.21 * (1 - Math.cos(time * 0.24));
+      const slide = 0.065 * Math.sin(time * 0.3) + 0.12 * aimX;
+      const lift = 0.03 * Math.sin(time * 0.24) - 0.052 * aimY;
+      const dolly = -0.045 * (1 - Math.cos(time * 0.2));
       camera.position.set(slide * (w / h), lift, dolly);
       // Shift the lens with the camera to hold the distant ridge near its framing.
       const focus = 2 * halfHeight * (9.5 + dolly);

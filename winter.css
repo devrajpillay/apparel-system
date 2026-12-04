@@ -1,133 +1,102 @@
 .winter-hero {
-  position: relative;
-  isolation: isolate;
   display: grid;
-  place-items: center;
-  min-height: clamp(540px, 93svh, 980px);
-  margin-top: -96px;
-  padding: 116px var(--gutter) clamp(44px, 7svh, 85px);
-  overflow: hidden;
-  background: var(--paper);
+  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
+  min-height: clamp(480px, min(78svh, 67vw), 890px);
+  border-bottom: 1px solid var(--line);
 }
-.winter-title {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  padding: 0;
+
+.winter-print, .winter-product { position: relative; isolation: isolate; min-width: 0; }
+.winter-print {
+  display: flex;
+  align-items: flex-end;
   overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
+  background: #393c3a;
+  color: white;
 }
-.winter-landscape,
-.winter-terrain,
-.winter-weather,
-.winter-hero::before,
-.winter-hero::after {
+.winter-landscape, .winter-terrain, .winter-weather, .winter-print::after {
   position: absolute;
   inset: 0;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
 }
-.winter-landscape,
-.winter-terrain {
-  z-index: -2;
-}
-.winter-terrain {
-  width: 100%;
-  height: 100%;
-  opacity: 0;
-  transition: opacity 420ms ease-out;
-}
-.winter-terrain.is-rendered {
-  opacity: 1;
-}
-.winter-landscape img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 62% center;
-}
-.winter-hero::before {
+.winter-landscape { z-index: -4; }
+.winter-landscape img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.winter-terrain { z-index: -3; opacity: 0; transition: opacity 320ms ease-out; }
+.winter-terrain.is-rendered { opacity: 1; }
+.winter-weather { z-index: -2; }
+.winter-print::after {
   content: "";
   z-index: -1;
-  background: radial-gradient(ellipse at 48% 39%, #f8eaf47a, transparent 64%);
+  background: linear-gradient(0deg, rgb(13 17 14 / 64%), transparent 38%);
 }
-.winter-hero::after {
-  content: "";
-  z-index: -1;
-  background: linear-gradient(
-    to top,
-    var(--paper) 4px,
-    #fdf7ef63 10%,
-    transparent 26%
-  );
+.winter-print-caption { padding: clamp(22px, 3.4vw, 64px); }
+.winter-print-caption h1 {
+  font: 400 clamp(52px, 6.6vw, 116px)/.99 var(--display);
+  letter-spacing: -.055em;
+  margin: 0 0 13px;
 }
-.winter-weather {
-  z-index: -1;
-  width: 100%;
-  height: 100%;
+.winter-print-caption a { font-size: clamp(11px, .85vw, 14px); color: #fff; }
+.winter-print-caption a:hover { text-decoration: underline; text-underline-offset: .25em; }
+.winter-product {
+  display: grid;
+  place-items: center;
+  grid-template-rows: 1fr auto;
+  padding: clamp(24px, 3.1vw, 64px);
+  padding-bottom: clamp(18px, 2.2vw, 42px);
+  background: linear-gradient(118deg, #f6f4ef, #e7e4dc);
 }
 .winter-sweater {
   position: relative;
-  width: min(84vw, 560px, 64svh);
+  width: min(94%, 52svh, 560px);
   aspect-ratio: 8 / 9;
-  margin: 0;
-  filter: drop-shadow(0 22px 23px #29203f36);
+  filter: drop-shadow(1px 2px 1px #28272133) drop-shadow(5px 6px 4px #2827211e);
 }
-.winter-sweater img,
-.winter-sweater canvas,
-.winter-sweater-trigger {
+.winter-sweater img, .winter-sweater canvas, .winter-sweater-trigger {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   display: block;
 }
-.winter-sweater img,
-.winter-sweater canvas {
-  pointer-events: none;
-}
-.winter-sweater canvas,
-.winter-sweater.is-rippling img {
-  opacity: 0;
-}
-.winter-sweater.is-rippling canvas {
-  opacity: 1;
-}
+.winter-sweater img, .winter-sweater canvas { pointer-events: none; }
+.winter-sweater canvas, .winter-sweater.is-rippling img { opacity: 0; }
+.winter-sweater.is-rippling canvas { opacity: 1; }
 .winter-sweater-trigger {
-  border: 0;
-  border-radius: 24px;
-  padding: 0;
-  background: transparent;
-  touch-action: manipulation;
+  border: 0; padding: 0; background: transparent; touch-action: manipulation;
 }
-.winter-sweater-trigger:focus-visible {
-  outline: 2px solid #fff5fc;
-  outline-offset: 2px;
+.winter-product-caption {
+  width: 100%;
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  column-gap: 16px;
+  border-top: 1px solid #55584f57;
+  padding-top: 12px;
 }
+.winter-product-caption p { font: 400 clamp(20px, 1.9vw, 34px)/1.15 var(--display); letter-spacing: -.035em; }
+.winter-product-caption a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  white-space: nowrap;
+  font-weight: 600;
+  font-size: 13px;
+  text-decoration: underline;
+  text-underline-offset: .3em;
+}
+.winter-print :focus-visible { outline-color: white; }
 @media (max-width: 760px) {
-  .winter-hero {
-    margin-top: -78px;
-    padding: 100px var(--gutter) 52px;
-    min-height: clamp(490px, 86svh, 690px);
-  }
-  .winter-landscape img {
-    object-position: 61% center;
-  }
-  .winter-hero::before {
-    background: radial-gradient(ellipse at 50% 36%, #f6e8f281, transparent 70%);
-  }
+  .winter-hero { display: block; min-height: 0; }
+  .winter-print { min-height: clamp(250px, 41svh, 445px); }
+  .winter-print-caption { padding: 20px; }
+  .winter-print-caption h1 { font-size: clamp(45px, 10vw, 68px); margin-bottom: 7px; }
+  .winter-product { padding: 18px 20px 7px; gap: 12px; }
+  .winter-sweater { width: min(70vw, 32svh, 280px); }
+  .winter-product-caption { padding-top: 2px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .winter-terrain {
-    display: none;
-  }
-  .winter-sweater-trigger {
-    display: none;
-  }
-  .winter-sweater.is-rippling img {
-    opacity: 1;
-  }
-  .winter-sweater canvas {
-    display: none;
-  }
+  .winter-terrain, .winter-weather, .winter-sweater-trigger, .winter-sweater canvas { display: none; }
+  .winter-sweater.is-rippling img { opacity: 1; }
 }

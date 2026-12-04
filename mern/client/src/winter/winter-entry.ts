@@ -154,7 +154,7 @@ function activateSweater(figure: HTMLElement) {
   updatePreference();
 }
 
-const hero = document.querySelector<HTMLElement>(".winter-hero");
+const hero = document.querySelector<HTMLElement>(".winter-print");
 if (hero) activateWinterWeather(hero);
 
 const sweater = document.querySelector<HTMLElement>("[data-winter-sweater]");
