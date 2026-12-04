@@ -108,7 +108,9 @@ export function makeWinterTerrain(
     const coverWidth = Math.max(1, ratio / viewportRatio);
     const coverHeight = Math.max(1, viewportRatio / ratio);
     const left = (1 - coverWidth) * 0.5;
-    const overscan = 1.04;
+    // Match the still image's 32% vertical crop and leave room for the camera drift.
+    const verticalOffset = (0.32 - 0.5) * (coverHeight - 1);
+    const overscan = 1.10;
 
     for (let i = 0; i < coordinates.count; i++) {
       const u = coordinates.getX(i);
@@ -119,7 +121,7 @@ export function makeWinterTerrain(
       positions.setXYZ(
         i,
         (left + u * coverWidth - 0.5) * scale * viewportRatio,
-        (v - 0.5) * coverHeight * scale,
+        ((v - 0.5) * coverHeight + verticalOffset) * scale,
         -depth,
       );
     }
@@ -148,9 +150,9 @@ export function makeWinterTerrain(
       aimX += (MathUtils.clamp(x, -1, 1) - aimX) * ease;
       aimY += (MathUtils.clamp(y, -1, 1) - aimY) * ease;
 
-      const slide = 0.065 * Math.sin(time * 0.3) + 0.12 * aimX;
-      const lift = 0.03 * Math.sin(time * 0.24) - 0.052 * aimY;
-      const dolly = -0.045 * (1 - Math.cos(time * 0.2));
+      const slide = 0.21 * Math.sin(time * 0.27) + 0.16 * aimX;
+      const lift = 0.075 * Math.sin(time * 0.22) - 0.07 * aimY;
+      const dolly = -0.14 * (1 - Math.cos(time * 0.24));
       camera.position.set(slide * (w / h), lift, dolly);
       // Shift the lens with the camera to hold the distant ridge near its framing.
       const focus = 2 * halfHeight * (9.5 + dolly);

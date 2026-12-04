@@ -36,6 +36,14 @@
     if (event.matches) closeMenu();
   });
 
+  const winterHeader = document.querySelector(".winter-header");
+  const winterHero = document.querySelector(".winter-hero");
+  if (winterHeader && winterHero) {
+    new IntersectionObserver(([entry]) => {
+      winterHeader.classList.toggle("over-winter", entry.isIntersecting);
+    }, { rootMargin: "-68px 0px 0px" }).observe(winterHero);
+  }
+
   const cards = [...document.querySelectorAll(".product-card")];
   const filters = [...document.querySelectorAll("[data-filter]")];
   const more = document.querySelector("#show-products");

@@ -3868,7 +3868,7 @@ function Pa(e) {
     tt >= 31 && (L(Math.min(tt / 1e3, 0.055)), g = w), l == null || l.draw(f, m, y, W, X, H);
   }
   function S() {
-    h || !a || !u || (h = !0, import("./winter-terrain-B_cMFpNe.js").then(({ makeWinterTerrain: w }) => {
+    h || !a || !u || (h = !0, import("./winter-terrain-DAkfEwBw.js").then(({ makeWinterTerrain: w }) => {
       if (!x) {
         h = !1;
         return;

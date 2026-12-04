@@ -1,19 +1,35 @@
-.winter-hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
-  min-height: clamp(480px, min(78svh, 67vw), 890px);
-  border-bottom: 1px solid var(--line);
+/* Let the opening photograph run underneath the storefront navigation. */
+.winter-header {
+  --mast-height: 68px;
+  height: var(--mast-height);
+  margin-bottom: calc(-1 * var(--mast-height));
 }
-
-.winter-print, .winter-product { position: relative; isolation: isolate; min-width: 0; }
-.winter-print {
-  display: flex;
-  align-items: flex-end;
-  overflow: hidden;
-  background: #393c3a;
+.winter-header.over-winter {
+  background: linear-gradient(180deg, #121515b8, #12151564);
   color: white;
+  border-color: #ffffff38;
 }
-.winter-landscape, .winter-terrain, .winter-weather, .winter-print::after {
+.over-winter .wordmark img { filter: brightness(0) invert(1); }
+.over-winter .menu-toggle span { background: currentColor; }
+.over-winter .bag-link > [data-bag-count] { color: var(--ink); }
+.over-winter #main-nav > a:hover { text-decoration: underline; text-underline-offset: 5px; }
+.over-winter :focus-visible { outline-color: currentColor; }
+
+.winter-hero {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  grid-template-columns: .94fr 1.06fr;
+  grid-template-rows: minmax(0, 1fr) auto;
+  align-items: center;
+  height: 100vh;
+  height: 100dvh;
+  padding: clamp(76px, 10vh, 120px) var(--gutter) max(14px, env(safe-area-inset-bottom));
+  overflow: hidden;
+  color: #fff;
+  background: #454843;
+}
+.winter-landscape, .winter-terrain, .winter-weather, .winter-hero::after {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -21,36 +37,25 @@
   pointer-events: none;
 }
 .winter-landscape { z-index: -4; }
-.winter-landscape img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 50%; }
+.winter-landscape img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 32%; }
 .winter-terrain { z-index: -3; opacity: 0; transition: opacity 320ms ease-out; }
 .winter-terrain.is-rendered { opacity: 1; }
 .winter-weather { z-index: -2; }
-.winter-print::after {
+.winter-hero::after {
   content: "";
   z-index: -1;
-  background: linear-gradient(0deg, rgb(13 17 14 / 64%), transparent 38%);
+  background: linear-gradient(0deg, #0b100f98, transparent 28%),
+    linear-gradient(66deg, #12171485, transparent 51%);
 }
-.winter-print-caption { padding: clamp(22px, 3.4vw, 64px); }
-.winter-print-caption h1 {
-  font: 400 clamp(52px, 6.6vw, 116px)/.99 var(--display);
-  letter-spacing: -.055em;
-  margin: 0 0 13px;
-}
-.winter-print-caption a { font-size: clamp(11px, .85vw, 14px); color: #fff; }
-.winter-print-caption a:hover { text-decoration: underline; text-underline-offset: .25em; }
-.winter-product {
-  display: grid;
-  place-items: center;
-  grid-template-rows: 1fr auto;
-  padding: clamp(24px, 3.1vw, 64px);
-  padding-bottom: clamp(18px, 2.2vw, 42px);
-  background: linear-gradient(118deg, #f6f4ef, #e7e4dc);
-}
+
 .winter-sweater {
+  grid-area: 1 / 2;
+  justify-self: center;
   position: relative;
-  width: min(94%, 52svh, 560px);
+  width: min(95%, 60vh, 700px);
+  width: min(95%, 60dvh, 700px);
   aspect-ratio: 8 / 9;
-  filter: drop-shadow(1px 2px 1px #28272133) drop-shadow(5px 6px 4px #2827211e);
+  filter: drop-shadow(0 2px 3px #0c111845);
 }
 .winter-sweater img, .winter-sweater canvas, .winter-sweater-trigger {
   position: absolute;
@@ -62,39 +67,57 @@
 .winter-sweater img, .winter-sweater canvas { pointer-events: none; }
 .winter-sweater canvas, .winter-sweater.is-rippling img { opacity: 0; }
 .winter-sweater.is-rippling canvas { opacity: 1; }
-.winter-sweater-trigger {
-  border: 0; padding: 0; background: transparent; touch-action: manipulation;
+.winter-sweater-trigger { border: 0; padding: 0; background: transparent; touch-action: manipulation; }
+.winter-caption {
+  grid-area: 1 / 1;
+  align-self: end;
+  margin-bottom: clamp(15px, 6vh, 90px);
 }
-.winter-product-caption {
-  width: 100%;
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  column-gap: 16px;
-  border-top: 1px solid #55584f57;
-  padding-top: 12px;
+.winter-caption h1 {
+  margin: 0;
+  font: 400 clamp(55px, min(8.6vw, 15vh), 158px)/.94 var(--display);
+  letter-spacing: -.055em;
 }
-.winter-product-caption p { font: 400 clamp(20px, 1.9vw, 34px)/1.15 var(--display); letter-spacing: -.035em; }
-.winter-product-caption a {
+.winter-caption h1 span { display: block; }
+.winter-shop {
   display: inline-flex;
   align-items: center;
-  gap: 8px;
+  gap: 22px;
   min-height: 44px;
-  white-space: nowrap;
+  margin-top: clamp(10px, 2vh, 24px);
+  border-bottom: 1px solid #ffffffad;
+  font-size: 14px;
   font-weight: 600;
-  font-size: 13px;
-  text-decoration: underline;
-  text-underline-offset: .3em;
 }
-.winter-print :focus-visible { outline-color: white; }
+.winter-shop:hover { border-color: white; }
+.winter-credit { grid-area: 2 / 1 / 3 / -1; justify-self: end; font-size: 11px; padding-block: 5px; }
+.winter-credit:hover { text-decoration: underline; text-underline-offset: 3px; }
+.winter-hero :focus-visible { outline-color: white; }
+
+@media (min-width: 761px) {
+  .over-winter #main-nav > a:hover { color: white; }
+}
 @media (max-width: 760px) {
-  .winter-hero { display: block; min-height: 0; }
-  .winter-print { min-height: clamp(250px, 41svh, 445px); }
-  .winter-print-caption { padding: 20px; }
-  .winter-print-caption h1 { font-size: clamp(45px, 10vw, 68px); margin-bottom: 7px; }
-  .winter-product { padding: 18px 20px 7px; gap: 12px; }
-  .winter-sweater { width: min(70vw, 32svh, 280px); }
-  .winter-product-caption { padding-top: 2px; }
+  .winter-header { --mast-height: 56px; }
+  .over-winter #main-nav { color: var(--ink); }
+}
+@media (max-aspect-ratio: 4/5) {
+  .winter-hero {
+    grid-template-columns: 1fr;
+    grid-template-rows: minmax(0, 1fr) auto auto;
+    padding-top: max(66px, 9dvh);
+  }
+  .winter-sweater { grid-area: 1 / 1; width: min(83vw, 50dvh, 660px); }
+  .winter-caption { grid-area: 2 / 1; margin-bottom: 0; }
+  .winter-caption h1 { font-size: clamp(38px, 10.3vw, 88px); }
+  .winter-caption h1 span { display: inline; }
+  .winter-shop { margin-top: 4px; }
+  .winter-credit { grid-area: 3 / 1; }
+}
+@media (max-height: 450px) and (orientation: landscape) {
+  .winter-hero { padding-top: 64px; }
+  .winter-caption { margin-bottom: 0; }
+  .winter-sweater { width: min(92%, 53dvh); }
 }
 @media (prefers-reduced-motion: reduce) {
   .winter-terrain, .winter-weather, .winter-sweater-trigger, .winter-sweater canvas { display: none; }

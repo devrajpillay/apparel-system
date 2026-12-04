@@ -6,7 +6,7 @@
     <meta name="theme-color" content="#f7f6f2" />
     <meta
       name="description"
-      content="Explore the H1CCUP winter collection and a navy quarter-zip alongside Ansel Adams’s photograph of the Teton Range."
+      content="Explore the H1CCUP winter collection and a navy quarter-zip set against a moving view of the Teton Range."
     />
     <title>H1CCUP — The Winter Edit</title>
     <link rel="icon" href="favicon.svg?v=wordmark" type="image/svg+xml" />
@@ -19,7 +19,7 @@
   </head>
   <body id="top">
     <a class="skip-link" href="#main">Skip to content</a>
-    <header class="site-header">
+    <header class="site-header winter-header over-winter">
       <a class="wordmark" href="brand.html" aria-label="H1CCUP home"
         ><img
           src="assets/winter/h1ccup-wordmark.svg"
@@ -55,35 +55,34 @@
     </header>
 
     <main id="main">
-      <section class="winter-hero" aria-labelledby="hero-title">
-        <div class="winter-print">
-          <picture class="winter-landscape">
-            <source media="(max-width: 760px)" srcset="assets/winter/tetons-small.webp" />
-            <img src="assets/winter/tetons.webp" width="1750" height="1401"
-              alt="The Snake River winding below the snow-covered Teton peaks under a storm sky"
-              fetchpriority="high" />
-          </picture>
-          <canvas class="winter-terrain" aria-hidden="true"></canvas>
-          <canvas class="winter-weather" aria-hidden="true"></canvas>
-          <div class="winter-print-caption">
-            <h1 id="hero-title">The winter edit</h1>
-            <a href="https://catalog.archives.gov/id/519904">The Tetons and the Snake River · Ansel Adams, 1942</a>
-          </div>
+      <section class="winter-hero winter-print" aria-labelledby="hero-title">
+        <picture class="winter-landscape">
+          <source media="(max-width: 760px)" srcset="assets/winter/tetons-small.webp" />
+          <img src="assets/winter/tetons.webp" width="1750" height="1401"
+            alt="The Snake River winding below the Teton peaks under a storm sky" fetchpriority="high" />
+        </picture>
+        <canvas class="winter-terrain" aria-hidden="true"></canvas>
+        <canvas class="winter-weather" aria-hidden="true"></canvas>
+        <div class="winter-sweater" data-winter-sweater>
+          <img src="assets/winter/navy-knit-cutout.webp" width="1024" height="1152"
+            alt="Navy quarter-zip sweater with a ribbed collar and silver zipper" fetchpriority="high" />
+          <canvas aria-hidden="true"></canvas>
+          <button type="button" class="winter-sweater-trigger"
+            aria-label="Ripple the sweater fabric" hidden></button>
         </div>
-        <div class="winter-product">
-          <div class="winter-sweater" data-winter-sweater>
-            <img src="assets/winter/navy-knit-cutout.webp" width="1024" height="1152"
-              alt="Navy quarter-zip sweater with a ribbed collar and silver zipper"
-              fetchpriority="high" />
-            <canvas aria-hidden="true"></canvas>
-            <button type="button" class="winter-sweater-trigger"
-              aria-label="Ripple the sweater fabric" hidden></button>
-          </div>
-          <div class="winter-product-caption">
-            <p>Navy quarter-zip</p>
-            <a href="#products" data-category-link="Knitwear">Shop knitwear <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" aria-hidden="true"><path d="m4 12 8-8M4 4h8v8"/></svg></a>
-          </div>
+        <div class="winter-caption">
+          <h1 id="hero-title">Above the <span>treeline.</span></h1>
+          <a class="winter-shop" href="#products" data-category-link="Knitwear">
+            Shop knitwear
+            <svg width="20" height="16" viewBox="0 0 20 16" fill="none" stroke="currentColor" aria-hidden="true">
+              <path d="M1 8h17m-6-5 6 5-6 5"/>
+            </svg>
+          </a>
         </div>
+        <a class="winter-credit" href="https://catalog.archives.gov/id/519904"
+          aria-label="Photograph: The Tetons and the Snake River by Ansel Adams, 1942, National Archives">
+          Ansel Adams, 1942
+        </a>
       </section>
       <section class="journal" id="journal" aria-labelledby="journal-title">
         <div class="journal-heading">
